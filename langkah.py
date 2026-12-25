@@ -1,7 +1,7 @@
 # Render tiap langkah ke folder hasil/. Pakai: python langkah.py [nama_langkah ...]
 import sys, os, math
 import numpy as np, bpy
-import kepala as K, wajah
+import kepala as K, wajah, badan
 OUT = 'hasil'; os.makedirs(OUT, exist_ok=True)
 
 def kosong():
@@ -27,14 +27,22 @@ def pasang_rambut(model, warna=('#1d1a26', '#3b3550', '#8d93c4', '#231f2e')):
     v, f = K.topi(''); K.tambah('alas', v, f, K.mat('alas', warna[3], .6), 4)
     K.tambah('rambut', np.concatenate(K.V_), list(K.F_), K.matcol('rambut', .48), 0, np.concatenate(K.C_))
 
-def foto(nama, sudut=22, tahap=4, muka=None, rambut=None, **ciri):
+def pasang_badan(polos=False):
+    for k, (v, f) in badan.tubuh('ritsleting').items():
+        r = badan.KASAR[k]
+        K.tambah(k, v, f, K.mat(k, '#a8958a' if polos else badan.WARNA[k], r, sheen=.12 if r > .8 else 0), {'tangan': 2, 'ritsleting': 2, 'tali': 2, 'hem': 1}.get(k, 4))
+
+def foto(nama, sudut=22, tahap=4, muka=None, rambut=None, utuh=False, **ciri):
     kosong(); tekstur = None
     if muka is not None:
         tekstur = os.path.abspath(f'{OUT}/_tekstur.png'); wajah.gambar(tekstur, muka, False, ciri)
     pasang_kepala(tahap, tekstur)
     if rambut: pasang_rambut(rambut)
+    if utuh: pasang_badan(muka is None)
     K.ROOT.rotation_euler.z = math.radians(sudut)
-    K.stage(600, 600, 0, 1.60, 4.2, 24, False, 110); K.render(os.path.abspath(f'{OUT}/{nama}.png')); print('jadi', nama)
+    if utuh: K.stage(600, 900, 0, 1.04, 6.3, 24, False, 95)     # seluruh badan
+    else: K.stage(600, 600, 0, 1.60, 4.2, 24, False, 110)
+    K.render(os.path.abspath(f'{OUT}/{nama}.png')); print('jadi', nama)
 
 PENDEK = (K.pendek, K.poni_runcing); BOB = (K.bob, K.poni_rata)
 LANGKAH = {f'bentuk{t}': dict(tahap=t) for t in (1, 2, 3, 4)}
@@ -42,6 +50,8 @@ LANGKAH.update({'profil': dict(sudut=90), 'wajah': dict(muka='')})
 LANGKAH.update({f'mata_{g}': dict(sudut=0, muka='', gaya=g) for g in ('lembut', 'tenang', 'tajam')})
 LANGKAH.update({f'raut_{r}': dict(sudut=0, muka=r, rambut=PENDEK) for r in ('senang', 'tegas', 'cemas', 'kedip', 'sakit')})
 LANGKAH.update({'alas_dan_belakang': dict(muka='', rambut=PENDEK[:1]), 'rambut_pendek': dict(muka='', rambut=PENDEK), 'rambut_bob': dict(muka='', rambut=BOB, lentik=True)})
+
+LANGKAH['badan_utuh'] = dict(muka='', rambut=PENDEK, utuh=True)
 
 if __name__ == '__main__':
     for n in sys.argv[1:] or LANGKAH: foto(n, **LANGKAH[n])

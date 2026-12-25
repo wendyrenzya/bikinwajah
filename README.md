@@ -46,6 +46,16 @@ Tiap helai besar adalah gumpal pipih meruncing yang mengikuti batok kepala.
 - Sebagian ujung saling mendekat dan sebagian menjauh.
 - Pasang alas rambut di bawah gumpalan supaya kulit tidak tembus.
 
+## 6. Badan
+
+Baju, celana, sepatu, dan tangan dibuat dengan cara yang sama seperti kepala: bentuk sederhana yang digabung dan dikeruk (`badan.py`).
+
+<img src="docs/6_badan.jpg" width="360" alt="Karakter utuh">
+
+```sh
+python langkah.py badan_utuh
+```
+
 ## Jebakan
 
 - Hitung UV wajah setelah mesh dihaluskan dan per sisi, kalau tidak muncul garis bergerigi di depan telinga.
@@ -63,7 +73,7 @@ python langkah.py rambut_pendek    # satu langkah saja
 
 ## Untuk dipakai bersama asisten AI
 
-Berikan `wajah.py` dan `kepala.py`, minta ubah satu hal saja, render, lalu lihat hasilnya sebelum lanjut. Periksa dari depan, miring, dan samping.
+Berikan `wajah.py`, `kepala.py`, dan `badan.py`, minta ubah satu hal saja, render, lalu lihat hasilnya sebelum lanjut. Periksa dari depan, miring, dan samping.
 
 Referensi: [wajah samping](https://animeoutline.com/?p=11502), [rambut](https://animeoutline.com/?p=2208), [mata](https://www.animeoutline.com/?p=2947).
 
