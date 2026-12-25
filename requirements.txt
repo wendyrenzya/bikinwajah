@@ -1,0 +1,7 @@
+bpy
+numba
+scikit-image
+cairocffi
+opencv-python-headless
+numpy
+pillow
